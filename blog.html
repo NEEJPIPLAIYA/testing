@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Knowledge Center | Chidanand Solar Blog</title>
+    <meta name="description" content="Latest news, subsidy updates, and maintenance tips for solar power in Surat. Stay informed with Chidanand Solar.">
+    
+    <meta property="og:title" content="Chidanand Solar Blog | Expert Insights">
+    <meta property="og:description" content="Read about PM Surya Ghar Yojana, Solar Maintenance, and Industrial ROI.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+       /* --- CORE STYLES --- */
+        :root {
+            --primary: #f07e00;
+            --primary-dark: #d66a00;
+            --secondary: #121212;
+            --light-bg: #f4f6f8;
+        }
+        body { background-color: var(--light-bg); font-family: 'Poppins', sans-serif; margin: 0; }
+
+        /* --- 1. FEATURED HERO ARTICLE (The Hook) --- */
+        .featured-hero {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+        }
+        .featured-img {
+            position: relative;
+            min-height: 400px;
+            background: url(images/417.jpg) center/cover;
+        }
+        .featured-content {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .pulse-badge {
+            background: #ffebee; color: #d32f2f;
+            padding: 5px 15px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 8px;
+            align-self: flex-start; margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(211, 47, 47, 0); } 100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); } }
+        
+        .featured-content h1 { font-size: 2.2rem; color: var(--secondary); margin: 0 0 15px; line-height: 1.2; }
+        .featured-content p { font-size: 1.05rem; color: #555; margin-bottom: 25px; line-height: 1.6; }
+        .author-meta { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; font-size: 0.9rem; color: #777; }
+        .author-meta img { width: 40px; height: 40px; border-radius: 50%; }
+
+        /* --- 2. CATEGORY FILTERS --- */
+        .filter-section {
+            max-width: 1200px; margin: 0 auto 40px; padding: 0 20px;
+            display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px;
+        }
+        .filter-btn {
+            background: white; border: 1px solid #ddd; padding: 10px 25px;
+            border-radius: 30px; cursor: pointer; font-weight: 500;
+            transition: 0.3s; white-space: nowrap; color: #555;
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* --- 3. BLOG GRID --- */
+        .blog-container { max-width: 1200px; margin: 0 auto 80px; padding: 0 20px; }
+        .section-title { font-size: 1.8rem; color: var(--secondary); margin-bottom: 30px; border-left: 4px solid var(--primary); padding-left: 15px; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+
+        .blog-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee; display: flex; flex-direction: column;
+        }
+        .blog-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(240, 126, 0, 0.12); }
+        .blog-img-wrapper { position: relative; height: 220px; overflow: hidden; }
+        .blog-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .blog-card:hover .blog-img-wrapper img { transform: scale(1.08); }
+
+        .category-badge {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--primary); color: white;
+            padding: 5px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+        }
+        .read-time {
+            position: absolute; bottom: 10px; right: 10px;
+            background: rgba(0,0,0,0.75); color: white; backdrop-filter: blur(4px);
+            padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 500;
+        }
+
+        .blog-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-content h3 { font-size: 1.25rem; color: #222; margin-bottom: 12px; line-height: 1.4; font-weight: 700; transition: color 0.3s; }
+        .blog-card:hover .blog-content h3 { color: var(--primary); }
+        .blog-content p { font-size: 0.95rem; color: #666; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+        
+        .read-more-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--primary); font-weight: 600; text-decoration: none;
+            font-size: 0.95rem; transition: 0.3s;
+        }
+        .read-more-link:hover { gap: 12px; color: var(--primary-dark); }
+
+       /* --- 4. CALCULATOR CTA --- */
+        .cta-banner {
+            max-width: 1200px; margin: 60px auto; padding: 0 20px;
+        }
+        .cta-box {
+            background: linear-gradient(135deg, var(--secondary) 0%, #333 100%);
+            border-radius: 20px; padding: 50px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .cta-text h3 { color: white; font-size: 2.2rem; margin: 0 0 10px; font-weight: 700; }
+        .cta-text p { color: #aaa; margin: 0 auto; font-size: 1.1rem; max-width: 600px; line-height: 1.6; }
+        .cta-calc-btn {
+            background: var(--primary); color: white; padding: 16px 40px; border-radius: 30px; font-weight: 700; text-decoration: none; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 12px; transition: 0.3s; box-shadow: 0 10px 20px rgba(240, 126, 0, 0.3); margin-top: 15px;
+        }
+        .cta-calc-btn:hover {
+            background: var(--primary-dark); transform: translateY(-4px); box-shadow: 0 15px 25px rgba(240, 126, 0, 0.4); color: white;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .cta-text h3 { font-size: 1.8rem; }
+            .cta-calc-btn { width: 100%; justify-content: center; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .featured-card { grid-template-columns: 1fr; }
+            .featured-img { min-height: 250px; }
+            .featured-content { padding: 30px; }
+            .cta-box { flex-direction: column; text-align: center; padding: 30px 20px; }
+            .cta-form { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="logo">
+            <a href="index.html"><img src="../images/Chidanad S Logo.png" alt="Chidanand Solar Logo"></a>
+        </div>
+         <nav class="navbar">
+            <ul id="nav-links">
+                <li><a href="../index.html" class="active">Home</a></li>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../subsidy-guide.html">Subsidy Guide</a></li>
+                <li><a href="../index.html#process">Process</a></li>
+                <li><a href="../blog.html">Blog</a></li>
+                <li><a href="../index.html#benefits">Benefits</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+                
+                    <a class="nav-calc-btn" href="../calculator1.html">
+                        <i class="fa-solid fa-calculator"></i> ROI Calculator
+                    </a>
+               
+            </ul>
+        </nav>
+        <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+    </header>
+
+        <section class="featured-hero">
+        <div class="featured-card">
+            <div class="featured-img"></div>
+            <div class="featured-content">
+                <div class="pulse-badge"><i class="fa-solid fa-fire"></i> Hot Topic</div>
+                <h1>Why a Hybrid Solar System with Battery Backup is a Game-Changer in 2026</h1>
+                <p>Tired of summer power cuts ruining your day despite having solar panels? Discover why adding a battery backup is the ultimate solution for uninterrupted power in Surat.</p>
+                <div class="author-meta">
+                    <img src="images/Chidanad s w Logo.png" style="background: #121212; padding: 5px;" alt="Author">
+                    <span>By <strong>Chidanand Technical Team</strong> • Feb 23, 2026</span>
+                </div>
+                <a href="blogs/blog-hybrid-solar.html" class="read-more-link" style="font-size: 1.1rem; background: var(--light-bg); padding: 10px 20px; border-radius: 30px; width: fit-content;">Read Full Story <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+<!--
+    <div class="filter-section">
+        <button class="filter-btn active">View All</button>
+        <button class="filter-btn">Subsidy & Govt</button>
+        <button class="filter-btn">Residential Solar</button>
+        <button class="filter-btn">Industrial ROI</button>
+        <button class="filter-btn">Maintenance Tips</button>
+    </div>
+-->
+    <section class="blog-container">
+        <h2 class="section-title">Latest Insights</h2>
+        <div class="blog-grid">
+
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?q=80&w=800&auto=format&fit=crop" alt="Subsidy Guide">
+                    <span class="category-badge">Subsidy</span>
+                    <span class="read-time"><i class="fa-regular fa-clock"></i> 5 Min Read</span>
+                </div>
+                <div class="blog-content">
+                    <h3>How to Claim the Full ₹78,000 Subsidy in Surat (2026 Guide)</h3>
+                    <p>Stop navigating the PM Surya Ghar portal blind. Here is the exact checklist to ensure your DGVCL application is approved on the first try.</p>
+                    <a href="subsidy-guide.html" class="read-more-link">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1579621970795-87facc2f976d?q=80&w=800&auto=format&fit=crop" alt="Solar Loan EMI">
+                    <span class="category-badge" style="background:#8e44ad;">Finance</span>
+                    <span class="read-time"><i class="fa-regular fa-clock"></i> 3 Min Read</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Zero Cost EMI: The Secret to Getting Solar Without Upfront Cash</h3>
+                    <p>Why pay ₹3,000/month to GEB when you can pay that same amount towards a solar loan? See how the math works in your favor.</p>
+                    <a href="blogs/solar-emi-guide.html" class="read-more-link">See the Math <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?q=80&w=800&auto=format&fit=crop" alt="Solar Cleaning">
+                    <span class="category-badge" style="background:#2ecc71;">Maintenance</span>
+                    <span class="read-time"><i class="fa-regular fa-clock"></i> 2 Min Read</span>
+                </div>
+                <div class="blog-content">
+                    <h3>The Hidden Cost of Dust: Why Your Solar Generation is Dropping</h3>
+                    <p>Did you know a thick layer of dust can reduce your panel efficiency by up to 20%? Learn the safest way to clean your panels without scratching them.</p>
+                    <a href="blogs/cleaning-tips.html" class="read-more-link">Learn How <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?q=80&w=800&auto=format&fit=crop" alt="Industrial Solar">
+                    <span class="category-badge" style="background:#333;">Commercial</span>
+                    <span class="read-time"><i class="fa-regular fa-clock"></i> 4 Min Read</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Industrial Solar ROI: Is it Worth It for Textile Units in Sachin GIDC?</h3>
+                    <p>Between 40% accelerated depreciation and drastically reduced overheads, industrial solar is a no-brainer. Look at this case study.</p>
+                    <a href="blogs/industrial-roi.html" class="read-more-link">Read Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=800&auto=format&fit=crop" alt="EV Charging Solar">
+                    <span class="category-badge" style="background:#16a085;">EV + Solar</span>
+                    <span class="read-time"><i class="fa-regular fa-clock"></i> 3 Min Read</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Charging Your Tata Nexon EV for ₹0: The Solar Advantage</h3>
+                    <p>Pairing your electric vehicle with a home solar system is the ultimate hack against rising fuel and electricity costs.</p>
+                    <a href="blogs/solar-ev-charging.html" class="read-more-link">Discover How <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="images/mono-vs-poly-blog.jpg" alt="Mono vs Poly" onerror="this.src='https://images.unsplash.com/photo-1509391366360-1f190a6ea1e1?q=80&w=800&auto=format&fit=crop';">
+                    <span class="category-badge" style="background:#0984e3;">Technology</span>
+                    <span class="read-time"><i class="fa-regular fa-clock"></i> 4 Min Read</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Mono PERC vs. TOPCon: Which Panel Technology is Best for Gujarat?</h3>
+                    <p>Don't get tricked into buying outdated tech. We break down the exact solar panel specifications you should demand from your installer.</p>
+                    <a href="blogs/mono-vs-poly.html" class="read-more-link">Compare Tech <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-box">
+            <div class="cta-text">
+                <h3>Haven't Calculated Your Savings Yet?</h3>
+                <p>Stop guessing about your electricity bills. Use our smart ROI calculator to get an instant estimate on your ideal system size, project costs, and your eligible PM Surya Ghar subsidy.</p>
+            </div>
+            <a href="calculator1.html" class="cta-calc-btn">
+                Calculate My Savings <i class="fa-solid fa-calculator"></i>
+            </a>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="footer-content-grid">
+        <div class="footer-col">
+            <div class="f-logo">
+                <a href="#home"> 
+                    <img src="images/Chidanad s w Logo.png" alt="Chidanand Solar Logo">
+                </a>
+            </div>
+            <p class="f-desc">Empowering Gujarat with clean, sustainable, and free energy solutions. Join the green revolution today.</p>
+            <div class="f-socials">
+                <a href="https://www.facebook.com/share/18a3jXjwxg/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/chidanand_solar?igsh=NXZkMjRkNWJlcXZo" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/917600198889" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://www.linkedin.com/company/chidanand-solar/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul class="f-links">
+                <li><a href="../index.html#home">Home</a></li>
+                <li><a href="../index.html#about">About Us</a></li>
+                <li><a href="../subsidy-guide.html" target="_blank">Subsidy Guide</a></li>
+                <li><a href="../index.html#process">Process</a></li>
+                <li><a href="../index.html#benefits">Benefits</a></li>
+                <li><a href="../blog.html" target="_blank">Blogs</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Recent Projects</h3>
+            <div class="gallery-grid">
+                <img src="projects/project-4.jpeg" onclick="openImgModal('Projects/project-4.jpeg', 'Katargam')" alt="Solar Project">
+                <img src="../projects/project-3.webp" onclick="openImgModal('../Projects/project-3.webp', 'Varachha')" alt="Solar Project">
+                <img src="../projects/project-1.webp" onclick="openImgModal('../Projects/project-1.webp', 'Vadodara')" alt="Solar Project">
+                <img src="projects/project-2.jpg" onclick="openImgModal('projects/project-2.jpg', 'Bharuch')" alt="Solar Project">
+                <img src="projects/project-7.jpg" onclick="openImgModal('projects/project-7.jpg', 'Ankleshwar')" alt="Solar Project">
+                <img src="projects/project-6.jpg" onclick="openImgModal('projects/project-6.jpg', 'Ahemdabad')" alt="Solar Project">
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Get In Touch</h3>
+            <ul class="f-contact-list">
+                <li><i class="fa-solid fa-phone"></i> +91 76001 98889 / +91 9099 12 8910</li>
+                <li><i class="fa-solid fa-envelope"></i> Chidanandsolar@gmail.com</li>
+                <li><i class="fa-solid fa-location-dot"></i> Shop No.- 122, Shivalik, Bhumipark Society, Dabholi Village, Surat, Gujarat 395004.</li>
+            </ul>
+        </div>
+    </div>
+    
+    <p style="color: rgba(255,255,255,0.1); font-size: 0.1rem;">
+        <strong>Serving all areas in Surat:</strong> 
+        Vesu | Adajan | Varachha | Katargam | Rander | Sachin GIDC | Pandesara | Udhna | Amroli | Olpad | Kamrej | Palsana | Dumas Road.
+    </p>
+</div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 Chidanand Solar. All Rights Reserved.</p>
+    </div>
+</footer>
+<div class="mobile-sticky-footer">
+    <a href="tel:+917600198889" class="sticky-btn call-sticky" onclick="gtag('event', 'click_call_sticky', {'event_category': 'lead_generation'});">
+        <i class="fa-solid fa-phone-volume"></i> Call Us
+    </a>
+    
+    <a href="https://wa.me/917600198889?text=Hello..." class="sticky-btn whatsapp-sticky" target="_blank" onclick="gtag('event', 'click_whatsapp_sticky', {'event_category': 'lead_generation'});">
+    <i class="fa-brands fa-whatsapp"></i> Chat with Us
+</a>
+    </div>
+    <a href="index.html#contact" class="floating-calc-btn">
+    <i class="fa-solid fa-calculator"></i> Get Free Quote
+</a>
+    <a href="https://wa.me/917600198889?text=Hello%20Chidanand%20Solar,%20I%20am%20interested%20in%20solar%20installation." class="desktop-whatsapp" target="_blank" onclick="gtag('event', 'click_whatsapp_desktop', {'event_category': 'lead_generation'});">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        if(hamburger) {
+            hamburger.addEventListener('click', () => {
+                document.querySelector('.navbar').classList.toggle('active');
+            });
+        }
+    </script>
+
+</body>
+</html>

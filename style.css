@@ -1,0 +1,1486 @@
+:root {
+    --primary: #f07e00; /* Red-Orange from Logo 3ff2e00*/
+    --accent: #FFD700;  /* Sun Yellow */
+    --dark: #121212;
+    --text-main: #333333;
+    --text-light: #666666;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.85);
+    --glass-dark: rgba(20, 20, 20, 0.8);
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    --gradient: linear-gradient(135deg, #FF2E00, #FFD700);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+body { background: #f8f9fa; color: var(--text-main); overflow-x: hidden; }
+/* Add this to your * selector or body */
+a, button, .q-item, .b-card, .faq-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- 1. PRELOADER STYLES --- */
+/* --- NEW SOLAR PRELOADER STYLES --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* Class used by JS to hide it */
+#preloader.hide-preloader {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* 1. The Container */
+/* 1. Container - Keeps everything centered */
+.solar-system {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. The New SVG Ring (Replaces old border styling) */
+.sun-rays-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Locks it to center */
+    width: 140px; /* Slightly larger than the sun core */
+    height: 140px;
+    animation: spinRays 8s linear infinite;
+    z-index: 1; 
+}
+
+/* Styling the Circle inside the SVG */
+.sun-rays-svg circle {
+    fill: none;
+    stroke: #FFD700; /* Sun Yellow */
+    stroke-width: 5; /* Thickness of the line */
+    
+    /* THE MAGIC FIX FOR MOBILE GAPS: */
+    /* First number = Line length, Second number = Gap length */
+    stroke-dasharray: 10 10; 
+    
+    stroke-linecap: round; /* Makes dashes rounded/smoother */
+}
+
+/* 3. The Sun Core (Stays the same) */
+.sun-core {
+    position: relative;
+    z-index: 10;
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, #FFD700 20%, #FF2E00 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 25px #FF2E00;
+    animation: pulseSun 1.5s infinite ease-in-out;
+}
+
+/* 4. The Text */
+.loading-text {
+    position: absolute;
+    bottom: -29px;
+    width: 100%;
+    text-align: center;
+    animation: blinkText 2s infinite;
+}
+
+/* ANIMATIONS */
+@keyframes spinRays {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes pulseSun {
+    0% { transform: scale(0.9); box-shadow: 0 0 15px #FF2E00; }
+    50% { transform: scale(1.1); box-shadow: 0 0 35px #FF2E00; }
+    100% { transform: scale(0.9); box-shadow: 0 0 15px #FF2E00; }
+}
+
+@keyframes blinkText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* --- 2. HEADER --- */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 5%; 
+    background: var(--glass); backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(15px);
+    position: sticky; top: 0; z-index: 1000; 
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px; 
+    width: auto;
+    object-fit: contain;
+}
+.logo i { color: var(--accent); margin-right: 5px; }
+
+.navbar ul { display: flex; list-style: none; gap: 2rem; align-items: center; }
+.navbar a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.95rem; transition: 0.3s; position: relative; }
+.navbar a:hover { color: var(--primary); }
+.navbar a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: var(--gradient); transition: 0.3s; }
+.navbar a:hover::after { width: 100%; }
+
+/* 1. The main button styling */
+.nav-calc-btn {
+    padding: 0.8rem 1.5rem; 
+    background: var(--gradient); 
+    color: white !important; /* Forces white text */
+    border: none; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    font-size: 1.5rem; 
+    font-weight: 900; 
+    display: inline-flex; /* Keeps icon and text aligned */
+    align-items: center; 
+    gap: 8px; 
+    transition: 0.3s; 
+    box-shadow: 0 4px 15px rgba(255, 46, 0, 0.3);
+    text-decoration: none; /* Removes standard underline */
+}
+
+/* 2. The Hover effect (Lift + Shadow) */
+.nav-calc-btn:hover { 
+    background: var(--gradient);
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 20px rgba(255, 46, 0, 0.5); 
+    color: white !important;
+}
+
+/* 3. STOP the navbar underline from appearing */
+.navbar .nav-calc-btn::after {
+    content: none !important;
+    display: none !important;
+    width: 0 !important;
+}
+.hamburger { display: none; font-size: 1.5rem; cursor: pointer; }
+
+/* --- 3. HERO SECTION --- */
+#home { 
+    display: flex; align-items: center; padding: 0 5%; 
+    min-height: 100vh; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 80% 50%, rgba(255, 215, 0, 0.1) 0%, rgba(255,255,255,0) 60%);
+}
+.mobile-bg-overlay { display: none; } 
+
+.hero-content { flex: 1; max-width: 600px; z-index: 2; position: relative; }
+.badge {
+    display: inline-block; background: rgba(255, 46, 0, 0.1); color: var(--primary);
+    padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; margin-bottom: 15px;
+}
+.hero-content h1 { font-size: 3.8rem; line-height: 1.1; margin-bottom: 1.5rem; color: var(--dark); }
+.hero-content .highlight { font-size: 3.5rem; color: var(--primary); }
+.hero-content p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 2rem; }
+.hero-highlights { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+
+.cta-btn { 
+    padding: 1rem 2.5rem; background: var(--gradient); color: white; border: none; 
+    border-radius: 50px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: 0.3s; 
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+    border: none; padding: 0.7rem 1.5rem;
+    border-radius: 50px; color: white; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 46, 0, 0.3);
+}
+.cta-btn:hover {  background: var(--gradient);transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 46, 0, 0.5); }
+.hero-visual { flex: 1; width: 100%; height: 600px; position: relative; }
+#mobile-hero { display: none; width: 100%; height: 350px; background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800') center/cover; border-radius: 20px; margin-top: 20px; }
+
+/* --- SECTIONS COMMON --- */
+.section-title { text-align: center; margin-bottom: 4rem; }
+.section-title h2 { font-size: 2.5rem; font-weight: 700; position: relative; display: inline-block; }
+.section-title h2::after { 
+    content: ''; display: block; width: 50%; height: 4px; background: var(--gradient); 
+    margin: 10px auto 0; border-radius: 2px;
+}
+.section-title span { color: var(--primary); }
+/*.hidden-el { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }*/
+.show-el { opacity: 1; transform: translateY(0); }
+
+/* --- 5. ABOUT --- */
+/* 1. Main Grid Layout */
+.about-wrapper {
+    display: grid;
+    /* Columns: Left (Image+Text) takes 1.2 parts, Right (Cards) takes 0.8 parts */
+    grid-template-columns: 1.2fr 0.8fr; 
+    gap: 2rem; /* Space between the Left column and Right column */
+    align-items: start;
+    padding: 0 5%;
+    
+    /* This arranges the elements: Image top-left, Text bottom-left, Cards on the right */
+    grid-template-areas:
+        "hero-img  cards-list"
+        "main-text cards-list";
+}
+
+/* 2. Image Styles (Updated) */
+.about-wrapper > img {
+    grid-area: hero-img;
+    width: 100%;
+    height: auto; /* Keeps the image proportional so it doesn't look squashed */
+    border-radius: 15px;
+    object-fit: cover;
+    
+    /* THIS IS THE MINOR SPACE YOU ASKED FOR */
+    margin-bottom: 0.5rem; 
+    
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* 3. Text Section */
+.about-text {
+    grid-area: main-text;
+}
+
+/* 4. Cards Section (Right Side) */
+.vm-grid {
+    grid-area: cards-list;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- Keep your existing card/text styling below this --- */
+.about-text p { margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.05rem; }
+.trust-badges { display: flex; gap: 1rem; margin-top: 1rem; margin-bottom: 2rem; }
+.t-badge { background: #fff3e0; padding: 8px 15px; border-radius: 8px; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+.vm-card { background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-left: 4px solid var(--primary); transition: 0.3s; }
+.vm-card:hover { transform: translateX(10px); }
+.vm-card i { color: var(--primary); font-size: 1.5rem; margin-bottom: 0.5rem; }
+.vm-card h4 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark); }
+.vm-card p { font-size: 0.9rem; color: var(--text-light); } 
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .about-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "hero-img"
+            "main-text"
+            "cards-list";
+    }
+       
+}
+
+/* --- PROCESS --- */
+#process { padding: 5rem 5%; background: white; }
+.process-container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.process-step { flex: 1; min-width: 200px; text-align: center; position: relative; padding: 1rem; z-index: 100;}
+.process-step::after { content: ''; position: absolute; top: 40px; right: -50%; width: 100%; height: 2px; background: #eee; z-index: 0; }
+.process-step:last-child::after { display: none; }
+.step-number { font-size: 4rem; font-weight: 800; color: rgba(0,0,0,0.03); position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 0; }
+.step-icon {
+    width: 80px; height: 80px; background: white; border: 2px solid var(--primary);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem; color: var(--primary); font-size: 1.8rem; position: relative; z-index: 2; transition: 0.3s;
+}
+.process-step:hover .step-icon { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(255, 46, 0, 0.2); }
+
+/* --- COMPARISON --- */
+#comparison { padding: 5rem 5%; background: #f4f4f4; }
+.comp-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.comp-list { list-style: none; margin-top: 1.5rem; }
+.comp-list li { margin-bottom: 1rem; font-size: 1.1rem; display: flex; gap: 10px; }
+.comp-list i { color: #2ecc71; margin-top: 4px; }
+.comp-chart { background: white; padding: 2rem; border-radius: 20px; box-shadow: var(--shadow); }
+.chart-header { font-weight: 700; margin-bottom: 1.5rem; text-align: center; }
+.bar-group { margin-bottom: 1.5rem; }
+.bar-label { font-weight: 1000; margin-bottom: 5px; display: block; }
+.bar-container { width: 100%; background: #eee; border-radius: 10px; overflow: hidden; height: 35px; } /* Increased height slightly */
+
+/* FIXED BAR CSS FOR MOBILE */
+.bar { 
+    height: 100%; display: flex; align-items: center; padding-left: 10px; padding-right: 10px;
+    font-size: 0.85rem; color: white; font-weight: 600; width: 0; transition: width 1.5s ease-out;
+    white-space: nowrap; /* Prevent text wrapping */
+    min-width: 80px;    /* Force minimum width so text fits */
+}
+.grid-bar { background: #e74c3c; } 
+.solar-bar { background: #2ecc71; }
+.chart-footer { text-align: center; margin-top: 1rem; font-size: 1.1rem; color: var(--dark); }
+.bar:hover::after {
+    content: 'Save 80% Monthly';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+}
+
+/* --- BENEFITS --- */
+#benefits { padding: 5rem 5%; background: #fff; }
+.benefits-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.b-card { 
+    padding: 2.5rem 1.5rem; background: white; border-radius: 20px; 
+    border: 1px solid #eee; text-align: center; transition: 0.4s; position: relative; overflow: hidden;
+}
+.b-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--gradient); transform: scaleX(0); transition: 0.4s; }
+.b-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: transparent; }
+.b-card:hover::before { transform: scaleX(1); }
+.icon-box { 
+    width: 70px; height: 70px; background: #fff3e0; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;
+    font-size: 1.8rem; color: var(--primary); transition: 0.4s;
+}
+.b-card:hover .icon-box { background: var(--primary); color: white; transform: rotateY(180deg); }
+
+/* --- 7. PROJECTS (Fixed Layout) --- */
+.project-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 2rem; 
+    padding: 0 5%; 
+}
+
+.project-card { 
+    position: relative; 
+    border-radius: 20px; 
+    overflow: hidden; 
+    height: 300px; 
+    cursor: pointer; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.project-card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; /* Removes empty space below image */
+    transition: 0.6s; 
+}
+
+.project-card:hover img { 
+    transform: scale(1.1); 
+    filter: brightness(0.7); 
+}
+
+/* FIX: Ensures text stays exactly over the image */
+.overlay { 
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    padding: 1.5rem; 
+    box-sizing: border-box; /* THIS FIXES THE "TEXT TO SIDE" ISSUE */
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    color: white; 
+    transform: translateY(20px); 
+    opacity: 0; 
+    transition: 0.4s;
+    text-align: left;
+}
+
+.project-card:hover .overlay { 
+    transform: translateY(0); 
+    opacity: 1; 
+}
+
+/* Styles for the new Modal Image */
+.modal-img-content {
+    max-width: 90%;
+    max-height: 85vh;
+    text-align: center;
+}
+.modal-img-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+.modal-img-content p {
+    color: white;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* --- IMPACT --- */
+#why-us { background: url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1200') center/cover fixed; margin: 5rem 0; }
+.overlay-dark { background: rgba(0,0,0,0.7); padding: 5rem 5%; backdrop-filter: blur(3px); }
+.stats-container { display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center; color: white; gap: 2rem;}
+.stat-box { flex: 1; min-width: 150px; }
+.stat-box span { font-size: 3.5rem; font-weight: 800; color: var(--accent); display: inline-block; margin-bottom: 5px; }
+.stat-box p { font-size: 1.2rem; font-weight: 300; letter-spacing: 1px; }
+
+/* --- ENHANCED GALLERY SECTION --- */
+.gallery-section {
+    padding: 100px 5%;
+    background: radial-gradient(circle at top right, #ffffff, #f8f9fa); /* Subtle depth */
+    position: relative;
+}
+
+/* Section Header Glow */
+.highlight-pill {
+    text-align: center;
+    background: rgba(240, 126, 0, 0.1);
+    color: #f07e00;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(240, 126, 0, 0.2);
+}
+
+/* 1. Reels - The "Cinematic" Look */
+.reels-scroll-wrapper {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 20px 10px 40px;
+    scroll-snap-type: x mandatory; /* Makes scrolling "stick" to cards */
+    scrollbar-width: thin;
+    scrollbar-color: #f07e00 transparent;
+}
+
+/* Custom Scrollbar for Chrome/Safari */
+.reels-scroll-wrapper::-webkit-scrollbar { height: 6px; }
+.reels-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #f07e00;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(240, 126, 0, 0.5);
+}
+
+.reel-card {
+    min-width: 280px;
+    height: 480px;
+    scroll-snap-align: center;
+    border-radius: 24px; /* More rounded = more modern */
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reel-card:hover {
+    transform: scale(1.03) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: #f07e00;
+}
+
+.reel-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9; /* Slightly darker until hover */
+    transition: 0.3s;
+}
+
+.reel-card:hover video { opacity: 1; }
+
+/* 2. Posts Grid - The "Masonry" Style */
+/* --- PREMIUM MASONRY GALLERY --- */
+.posts-grid {
+    column-count: 3; /* 3 columns for a professional look */
+    column-gap: 25px;
+    padding: 20px 0;
+    display: block; /* Important: Masonry uses block, not grid */
+}
+
+.post-card {
+    display: inline-block; /* Essential for Masonry columns */
+    width: 100%;
+    margin-bottom: 25px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.03);
+    break-inside: avoid; /* Prevents the card from splitting between columns */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.post-card img {
+    width: 100%;
+    height: auto; /* THIS FIXES THE HALF-IMAGE ISSUE */
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+/* --- THE FUTURISTIC OVERLAY --- */
+.post-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top, 
+        rgba(227, 112, 41, 0.8) 0%, 
+        rgba(0, 0, 0, 0.2) 60%,
+        transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.4s ease;
+    backdrop-filter: blur(2px);
+}
+
+.post-overlay i {
+    font-size: 3rem;
+    color: white;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+    transform: translateY(20px);
+    transition: 0.4s ease;
+}
+
+/* --- HOVER EFFECTS --- */
+.post-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(240, 126, 0, 0.2);
+    border-color: var(--white);
+}
+
+.post-card:hover img {
+    transform: scale(1.1);
+}
+
+.post-card:hover .post-overlay {
+    opacity: 1;
+}
+
+.post-card:hover .post-overlay i {
+    transform: translateY(0);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 992px) {
+    .posts-grid { column-count: 2; }
+}
+
+@media (max-width: 480px) {
+    .posts-grid { column-count: 1; }
+    .gallery-section { padding: 60px 15px; }
+}
+/* Add a subtle glass reflection over the video */
+/*.reel-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(
+        to right, 
+        transparent, 
+        rgba(255, 255, 255, 0.1), 
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: 0.75s;
+    z-index: 2;
+}
+
+.reel-card:hover::before {
+    left: 150%;
+}*/
+
+/* Remove default play button icon if you want a cleaner look */
+/* Note: Users can still use controls if you kept 'controls' attribute in HTML */
+.reel-card video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+}
+
+/* 3. Responsive Fixes */
+@media (max-width: 1024px) {
+    .posts-grid { grid-template-columns: repeat(2, 1fr); }
+    .post-card:nth-child(3n) { grid-column: span 1; aspect-ratio: 1; }
+}
+
+@media (max-width: 480px) {
+    .reels-scroll-wrapper { gap: 15px; }
+    .reel-card { min-width: 85vw; height: 450px; }
+}
+
+/* --- INSTAGRAM BUTTON WRAPPER --- */
+.gallery-btn-wrapper {
+    text-align: center;
+    margin-top: 50px;
+    padding-bottom: 20px;
+}
+
+/* --- THE FUTURISTIC INSTAGRAM BTN --- */
+.instagram-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 35px;
+    background: rgba(255, 255, 255, 0.05); /* Glass effect */
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    /* Create a colorful border using background-origin */
+    background-image: linear-gradient(white, white), 
+                      linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.instagram-btn i {
+    font-size: 1.4rem;
+    background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: 0.3s;
+}
+
+/* --- HOVER STATE --- */
+.instagram-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    color: white;
+    background-image: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888), 
+                      linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    box-shadow: 0 15px 30px rgba(220, 35, 102, 0.4);
+}
+
+.instagram-btn:hover i {
+    -webkit-text-fill-color: white;
+    transform: rotate(15deg);
+}
+
+/* Adding a subtle pulse animation to the glow */
+.instagram-btn::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    z-index: -1;
+    opacity: 0;
+    transition: 0.4s;
+    filter: blur(15px);
+}
+
+.instagram-btn:hover::after {
+    opacity: 0.6;
+}
+
+/* --- PARTNERS & MATERIALS SECTION --- */
+#partners {
+    padding: 4rem 5%;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* 1. Quality Grid Styling */
+.quality-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.q-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff8f0; /* Light orange tint */
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(240, 126, 0, 0.1);
+    transition: 0.3s;
+}
+
+.q-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-color: var(--primary);
+}
+
+.q-item i {
+    font-size: 1.5rem;
+    color: var(--primary);
+    background: white;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    flex-shrink: 0; /* Prevents icon from squishing */
+}
+
+.q-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.q-item strong {
+    font-size: 1rem;
+    color: var(--dark);
+}
+
+.q-item span {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* 2. Slider Styling */
+.partnerSwiper {
+    width: 100%;
+    padding: 20px 0;
+    border-top: 1px dashed #eee; /* Visual separator */
+    margin-top: 1rem;
+}
+
+/* Makes the scroll linear (smooth flow) */
+.partnerSwiper .swiper-wrapper {
+    transition-timing-function: linear !important;
+}
+
+.partnerSwiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 160px;
+    height: 90px;
+    background: white;
+    /* Optional: subtle grayscale that colors on hover */
+    /*filter: grayscale(100%);
+    opacity: 0.6;
+    transition: 0.3s;
+    /*cursor: grab; /* Shows hand cursor */
+}
+
+.partnerSwiper .swiper-slide:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.partnerSwiper .swiper-slide img {
+    max-width: 80%;
+    max-height: 70%;
+    object-fit: contain;
+}
+/* --- CONTACT --- */
+.contact-wrapper { display: flex; gap: 4rem; flex-wrap: wrap; padding: 0 5%; margin-bottom: 5rem; }
+.contact-info, .contact-form { flex: 1; min-width: 300px; }
+.contact-info h3 { font-size: 2rem; margin-bottom: 1rem; }
+.contact-info span {color: var(--primary);  }
+.contact-info ul { list-style: none; margin-top: 2rem; margin-bottom: 2rem; }
+.contact-info li { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 15px; font-size: 1.1rem; }
+.contact-info i { width: 40px; height: 40px; background: var(--primary);flex-shrink: 0; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* Map Styling */
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Match your map width */
+    margin: 0 auto;
+}
+
+/* The Map itself */
+.map-container iframe {
+    width: 100%;
+    height: 450px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+
+/*----contact Form---- */
+.contact-form form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 1.5rem; 
+    background: white; 
+    padding: 2.5rem; /* Increased padding slightly for better framing */
+    border-radius: 20px; 
+    box-shadow: var(--shadow); 
+}
+
+/* --- NEW TITLE STYLING --- */
+.form-header {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.form-header h3 {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.form-header p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+/* ------------------------- */
+
+/* --- UPGRADED CONTACT FORM --- */
+.contact-form input, 
+.contact-form select, 
+.contact-form textarea { 
+    padding: 15px 5px; 
+    border: none;
+    border-bottom: 3px solid #eee; /* Only bottom border */
+    border-radius: 0; /* Remove rounded corners */
+    font-size: 1rem; 
+    outline: none; 
+    transition: 0.4s; 
+    width: 100%; 
+    background-color: transparent; /* Seamless look */
+    color: #333;
+}
+
+/* Animated Focus State */
+/*.contact-form input:focus, 
+.contact-form select:focus, 
+.contact-form textarea:focus { 
+    border-bottom-color: var(--primary); /* Turns Orange */
+   /* background: rgba(240, 126, 0, 0.02); /* Very subtle orange tint */
+   /* padding-left: 10px; /* Text shifts slightly right */
+/*}*/
+
+.contact-form input:hover, 
+.contact-form select:hover, 
+.contact-form textarea:hover { 
+    border-bottom-color: var(--primary); /* Turns Orange */
+    background: rgba(240, 126, 0, 0.02); /* Very subtle orange tint */
+    padding-left: 10px; /* Text shifts slightly right */
+}
+
+/* Style the Submit Button to look like a capsule */
+.contact-form button { 
+    padding: 1rem; 
+    background: var(--dark); 
+    color: white; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 100px; 
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    transition: 0.3s; 
+    margin-top: 0.5rem; 
+}
+
+.contact-form button:hover { 
+    background: var(--primary); 
+}
+
+/* --- LIGHTBOX STYLES --- */
+.lb-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(12px);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.lb-container {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    gap: 20px;
+}
+
+.lb-content {
+    flex-grow: 1;
+    text-align: center;
+    position: relative;
+}
+
+#lb-main-img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+#lb-counter {
+    color: rgba(255,255,255,0.6);
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.lb-arrow {
+    background: rgba(240, 126, 0, 0.2);
+    border: 1px solid var(--primary);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lb-arrow:hover { background: #f07e00; transform: scale(1.1); }
+
+.lb-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* =========================================
+   CALCULATOR MODAL (Fixed Grid & Pop-up UI)
+   ========================================= */
+
+/* 1. Modal Background */
+.modal-calc {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    z-index: 10000; 
+    left: 0; top: 0; 
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7); 
+    backdrop-filter: blur(8px);
+    
+    /* Center Content */
+    align-items: center; 
+    justify-content: center;
+    padding: 20px;
+}
+
+/* 2. Modal Card */
+.modal-calc-content {
+    background: white;
+    width: 100%;
+    max-width: 850px; /* Optimal width for PC */
+    border-radius: 20px;
+    padding: 0; /* Padding handled by children */
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    animation: zoomIn 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* prevents outer scroll on PC */
+}
+
+@keyframes zoomIn { 
+    from {transform: scale(0.95); opacity: 0;} 
+    to {transform: scale(1); opacity: 1;} 
+}
+
+/* 3. Close Button */
+.close-calc {
+    position: absolute;
+    right: 20px; top: 15px;
+    font-size: 2rem; color: #aaa; cursor: pointer; 
+    line-height: 1; transition: 0.2s; z-index: 10;
+}
+.close-calc:hover { color: #f07e00; }
+
+/* 4. Header & Tabs */
+.calc-header { 
+    background: #fff9f0; /* Light Orange Tint */
+    padding: 1.5rem; text-align: center; border-bottom: 1px solid #eee;
+}
+.calc-header h2 { font-size: 1.6rem; margin: 0; color: #333; }
+.calc-header span { color: #f07e00; }
+.calc-header p { margin: 5px 0 0; color: #777; font-size: 0.9rem; }
+
+.calc-tabs { 
+    display: flex; gap: 10px; padding: 15px 20px 0;
+    justify-content: center; background: white;
+}
+
+.tab { 
+    border: none; background: #f5f5f5; padding: 10px 20px; 
+    border-radius: 8px; font-weight: 600; color: #666; cursor: pointer; transition: 0.3s;
+    display: flex; align-items: center; gap: 8px;
+}
+.tab:hover { background: #eee; }
+.tab.active { background: #f07e00; color: white; box-shadow: 0 4px 10px rgba(240, 126, 0, 0.3); }
+
+/* 5. GRID LAYOUT (The Core Layout) */
+.calc-body {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr; /* Left (Input/Info) vs Right (Form/Result) */
+    padding: 20px;
+}
+
+/* Left Column */
+.calc-left {
+    padding: 20px;
+    border-right: 1px solid #eee;
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+/* Right Column */
+.calc-right {
+    padding: 20px;
+    background: #fff;
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+/* --- HOME TAB ELEMENTS --- */
+.input-group label { display: block; color: #555; font-weight: 700; margin-bottom: 10px; }
+.bill-display { font-size: 2.8rem; color: #f07e00; font-weight: 800; margin-bottom: 15px; }
+/* --- UPGRADED SUN SLIDER --- */
+input[type=range] {
+    -webkit-appearance: none; /* Remove default styling */
+    width: 100%;
+    background: transparent; 
+    margin-bottom: 15px;
+    height: 40px; /* Increase hit area */
+    cursor: pointer;
+}
+
+/* The Track (The Line) */
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, #f07e00 0%, #FFD700 100%); /* Orange to Yellow Gradient */
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* The Thumb (The Draggable Sun) */
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background: #FFD700;
+    border: 4px solid #fff;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.8); /* Glowing Effect */
+    margin-top: -10px; /* Centers thumb on the track */
+    transition: transform 0.2s;
+}
+
+input[type=range]:active::-webkit-slider-thumb {
+    transform: scale(1.2); /* Grows when you drag it */
+    background: #f07e00;
+}.slider-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: #999; }
+.info-badge { background: #e3f2fd; color: #1565c0; padding: 8px; border-radius: 6px; font-size: 0.8rem; margin-top: 20px; text-align: center; }
+
+/* Result Rows */
+.res-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1rem; color: #444; align-items: center; }
+.res-val { font-weight: 700; color: #333; }
+.text-green { color: #2ecc71; }
+.big { font-size: 1.4rem; color: #f07e00; }
+.divider { height: 1px; background: #eee; margin: 10px 0; }
+
+.payback-box {
+    background: #e6fffa; color: #00695c;
+    padding: 10px; border-radius: 8px; text-align: center;
+    margin: 10px 0 15px; border: 1px dashed #26a69a; font-size: 0.95rem;
+}
+
+/* --- COMMERCIAL / INDUSTRIAL ELEMENTS --- */
+.centered-content { text-align: center; align-items: center; }
+.comm-icon-box { 
+    font-size: 3rem; color: #f07e00; margin-bottom: 10px; 
+    background: #fff4e6; width: 80px; height: 80px; border-radius: 50%; 
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.comm-benefits { list-style: none; padding: 0; text-align: left; margin-top: 1rem; }
+.comm-benefits li { margin-bottom: 10px; color: #555; font-size: 0.9rem; display: flex; gap: 10px; }
+.comm-benefits i { color: #2ecc71; margin-top: 3px; }
+
+.comm-input { 
+    width: 100%; padding: 12px; margin-bottom: 12px; 
+    border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 0.95rem; background: #fafafa;
+}
+.comm-input:focus { border-color: #f07e00; background: white; }
+
+.tiny-note { font-size: 0.75rem; color: #888; text-align: center; margin-top: 10px; }
+
+/* SHARED BUTTON */
+.action-btn {
+    width: 100%; padding: 14px; margin-top: 5px;
+    background: #25D366; color: white; border: none; border-radius: 10px;
+    font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}
+.action-btn:hover { background: #1ebc57; transform: translateY(-2px); }
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .modal-calc-content { 
+        max-width: 95%; 
+        max-height: 85vh; /* Limit height */
+        overflow-y: auto; /* Allow internal scroll on mobile */
+    }
+    .calc-body { 
+        grid-template-columns: 1fr; /* Stack vertically */
+        padding: 0;
+    }
+    .calc-left { border-right: none; border-bottom: 1px solid #eee; padding: 1.5rem; }
+    .calc-right { padding: 1.5rem; }
+    .bill-display { font-size: 2.2rem; }
+}
+/* --- FAQ SECTION STYLES --- */
+.faq-section {
+    padding: 5rem 5%;
+    background: #fff; /* or #f8f9fa if you want a light grey bg */
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.faq-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: rgba(240, 126, 0, 0.3); /* Subtle orange border on hover */
+}
+
+/* Style the Question (Summary) */
+.faq-card summary {
+    padding: 1.2rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--dark);
+    cursor: pointer;
+    list-style: none; /* Hide default arrow */
+    position: relative;
+    padding-right: 40px; /* Space for the icon */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Hide default marker in Safari/Chrome */
+.faq-card summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom + Icon */
+.faq-card summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: 400;
+    position: absolute;
+    right: 20px;
+    transition: transform 0.3s ease;
+}
+
+/* Style when Open */
+.faq-card[open] summary {
+    background: #fff8f0; /* Very light orange background when open */
+    color: var(--primary);
+    border-bottom: 1px solid #eee;
+}
+
+/* Rotate icon to X or Minus when open */
+.faq-card[open] summary::after {
+    transform: rotate(45deg); /* Turns + into x */
+    content: '+'; 
+}
+
+/* The Answer Content */
+.faq-content {
+    padding: 1.2rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    background: white;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Simple Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Tweaks */
+@media (max-width: 768px) {
+    .faq-card summary {
+        font-size: 0.95rem;
+        padding: 1.5rem;
+    }
+}
+
+/* --- NEW FOOTER STYLES --- */
+.main-footer { background: var(--dark); color: white; padding: 4rem 5% 1rem; font-size: 0.95rem; }
+.footer-content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4rem; margin-bottom: 3rem; }
+/* Update this section in your CSS */
+
+.f-logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem; /* Adds space between logo and description */
+}
+
+.f-logo img {
+    height: 60px;       /* Adjust this number to make it bigger/smaller */
+    width: auto;        /* Keeps the logo's proportions correct */
+    max-width: 100%;    /* Ensures it never overflows the column */
+    object-fit: contain;
+}
+.f-desc { color: #aaa; line-height: 1.6; margin-bottom: 1.5rem; }
+.f-socials { display: flex; gap: 15px; }
+.f-socials a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); display: flex; justify-content: center; align-items: center; border-radius: 50%; color: white; text-decoration: none; transition: 0.3s; }
+.f-socials a:hover { background: var(--primary); transform: translateY(-3px); }
+
+.footer-col h3 { font-size: 1.2rem; margin-bottom: 1.5rem; position: relative; display: inline-block; }
+.footer-col h3::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 40px; height: 3px; background: var(--primary); }
+
+.f-links { list-style: none; }
+.f-links li { margin-bottom: 10px; }
+.f-links a { color: #aaa; text-decoration: none; transition: 0.3s; }
+.f-links a:hover { color: var(--primary); padding-left: 5px; }
+
+/* Footer Gallery Styling */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 images per row */
+    gap: 10px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 70px;       /* Fixed height for neatness */
+    object-fit: cover;  /* Crops image nicely */
+    border-radius: 5px;
+    cursor: pointer;    /* SHOWS THE HAND ICON ON HOVER */
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.1);       /* Zoom effect */
+    border-color: #f07e00;       /* Orange border on hover */
+    filter: brightness(1.1);
+    z-index: 2;
+}
+
+.f-contact-list { list-style: none; }
+.f-contact-list li { display: flex; gap: 10px; margin-bottom: 15px; color: #aaa; align-items: start; }
+.f-contact-list i { color: var(--primary); margin-top: 4px; }
+
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; color: #777; font-size: 0.9rem; }
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    header { padding: 1rem; background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px); }
+    .hamburger { display: block; color: var(--dark); }
+.navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        
+        /* MOBILE GLASS EFFECT */
+        background: rgba(255, 255, 255, 0.85); /* Slightly more opaque for readability */
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        
+        /* Glass Borders */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        
+        display: none; /* Controlled by your JS 'active' class */
+        padding: 2rem 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .navbar.active { display: block; animation: slideInGlass 0.4s ease-out;}
+    .navbar ul { flex-direction: column; gap: 1rem; }
+    @keyframes slideInGlass {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+    #home {  min-height: 90vh;display: flex; align-items: center;text-align: center;
+
+        flex-direction: column;
+
+        justify-content: center; text-align: center;padding-top: 150px;      
+        padding-bottom: 50px; }
+    .hero-content h1 { font-size: 2.5rem; }
+    
+    .mobile-bg-overlay {
+        display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80') center/cover no-repeat;
+        filter: brightness(0.4); z-index: 0;
+    }
+    .hero-content { z-index: 2; color: white; }
+    .hero-content h1 { color: white; }
+    .hero-content p { color: rgba(255,255,255,0.9); }
+    .hero-highlights { justify-content: center; color: white; }
+    .hero-highlights span { color: white; }
+    .badge { background: rgba(255,255,255,0.2); color: var(--accent); }
+    
+    #three-container { display: none; }
+    #mobile-hero { display: block; }
+    .about-wrapper { grid-template-columns: 1fr; }
+    .process-container { flex-direction: column; }
+    .process-step::after { width: 4px; height: 100%; top: 80px; right: 50%; left: 49%; z-index: -50;}
+    .comp-wrapper { grid-template-columns: 1fr; }
+    .stats-container { flex-direction: column; gap: 3rem; }
+}
+
+
+/* --- MOBILE STICKY FOOTER STYLES --- */
+.mobile-sticky-footer {
+    display: none; /* Hidden on Desktop */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+/* MEDIA QUERY: ONLY SHOW ON MOBILE */
+@media (max-width: 768px) {
+    .mobile-sticky-footer {
+        display: flex; /* Activates the row layout */
+    }
+
+    .sticky-btn {
+        flex: 1;        /* Forces both buttons to be exactly 50% width */
+        display: flex;  /* THIS IS THE FIX: Makes the button content flexible */
+        justify-content: center; /* Forces Icon + Text to center horizontally */
+        align-items: center;     /* Forces Icon + Text to center vertically */
+        gap: 8px;       /* Adds perfect space between Icon and Text */
+        
+        padding: 14px 0;
+        text-decoration: none;
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem; 
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Call Button */
+    .call-sticky {
+        background: #222222; 
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-sticky {
+        background: #25D366;
+    }
+
+    /* Adjust floating calculator button so it doesn't hide behind footer */
+    .floating-calc-btn {
+        bottom: 70px !important; 
+        right: 15px !important;
+        padding: 10px 20px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* Add padding to bottom of page so content isn't covered */
+    body {
+        padding-bottom: 50px;
+    }
+}
+/*floating button*/
+.floating-calc-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--gradient);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 46, 0, 0.4);
+    z-index: 999;
+    text-decoration: none;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+/* --- DESKTOP WHATSAPP WIDGET --- */
+.desktop-whatsapp {
+    position: fixed;
+    bottom: 20px;
+    left: 20px; /* Bottom Left to balance the Calculator button */
+    background: #25D366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s;
+    text-decoration: none;
+    animation: pulse-green 2s infinite;
+}
+
+.desktop-whatsapp:hover {
+    transform: scale(1.1) rotate(-10deg);
+    background: #1ebc57;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* HIDE ON MOBILE (Because you already have the sticky footer) */
+@media (max-width: 768px) {
+    .desktop-whatsapp {
+        display: none;
+    }
+}

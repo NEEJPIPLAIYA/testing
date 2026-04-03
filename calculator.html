@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar ROI Calculator | Chidanand Solar</title>
+    <meta name="description" content="Calculate your solar savings instantly. Check government subsidy and ROI for Residential, Commercial, and Industrial solar plants in Gujarat.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Internal CSS specifically for this page to adapt the modal style */
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .calc-page-wrapper {
+            padding-top: 120px; /* Space for fixed header */
+            padding-bottom: 80px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: radial-gradient(circle at 50% 30%, rgba(255, 215, 0, 0.15) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        /* We reuse the .modal-calc-content class but override positioning */
+        .static-calc-container {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+            margin: 0 auto;
+        }
+
+        /* Hide the 'X' close button since it's a page */
+        .close-calc { display: none !important; }
+
+        /* Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Update header links for sub-page */
+        .navbar a.active::after { width: 0; } /* Remove underline from Home if on Calc page */
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="Chidanad S Logo.png" alt="Chidanand Solar Logo">
+            </a>
+        </div>
+        <nav class="navbar">
+            <ul id="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#process">Process</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li class="nav-btn-item">
+                    <button class="nav-calc-btn" style="background:var(--dark);">
+                        <i class="fa-solid fa-calculator"></i> Calculator
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <section class="calc-page-wrapper">
+        <div class="static-calc-container">
+            <div class="calc-header">
+                <h2>Solar ROI <span>Calculator</span></h2>
+                <p>Calculate your savings, system size, and government subsidy.</p>
+            </div>
+            
+            <div class="calc-tabs">
+                <button class="tab active" onclick="switchTab('res')"><i class="fa-solid fa-house"></i> Home</button>
+                <button class="tab" onclick="switchTab('com')"><i class="fa-solid fa-building"></i> Office</button>
+                <button class="tab" onclick="switchTab('ind')"><i class="fa-solid fa-industry"></i> Industry</button>
+            </div>
+
+            <div class="calc-body">
+                <div class="calc-inputs">
+                    <label>Monthly Electricity Bill: <span class="highlight-text" id="billDisplay">₹3,000</span></label>
+                    <input type="range" id="billSlider" min="1000" max="25000" step="500" value="3000">
+                    
+                    <label>Approx. Roof Area (Sq. Ft)</label>
+                    <input type="number" id="areaInput" placeholder="e.g. 500" value="500">
+                </div>
+
+                <div class="calc-output">
+                    <div class="res-row">
+                        <span>Recommended System:</span>
+                        <strong><span id="sysSize">0</span> kW</strong>
+                    </div>
+                    <div class="res-row">
+                        <span>Net Cost (Approx):</span>
+                        <strong>₹<span id="sysCost">0</span></strong>
+                    </div>
+                    <div class="res-row highlight-row">
+                        <span>Estimated Yearly Savings:</span>
+                        <strong>₹<span id="yearlySave">0</span></strong>
+                    </div>
+                    <div class="res-row subsidy-text" id="subsidyRow">
+                        <span>Govt. Subsidy Included:</span>
+                        <strong>₹<span id="subsidy">0</span></strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-footer">
+                <button class="get-quote-btn" onclick="sendWhatsAppQuote()">
+                    <i class="fa-brands fa-whatsapp"></i> Get Official Quote via WhatsApp
+                </button>
+                <p style="text-align:center; font-size:0.8rem; color:#999; margin-top:15px;">
+                    *Prices are indicative. Final quote depends on site survey and panel selection.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content-grid">
+            <div class="footer-col">
+                <div class="f-logo">
+                    <a href="index.html"> 
+                        <img src="Chidanad s w Logo.png" alt="Chidanand Solar Logo">
+                    </a>
+                </div>
+                <p class="f-desc">Empowering Gujarat with clean, sustainable, and free energy solutions.</p>
+                <div class="f-socials">
+                    <a href="https://www.facebook.com/share/18a3jXjwxg/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/chidanand_solar?igsh=NXZkMjRkNWJlcXZo" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/917600198889" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="f-links">
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#process">Process</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Get In Touch</h3>
+                <ul class="f-contact-list">
+                    <li><i class="fa-solid fa-phone"></i> +91 760098889</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@Chidanandsolar.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Chidanand Solar. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="mobile-sticky-footer">
+        <a href="tel:+917359789477" class="sticky-btn call-sticky">
+            <i class="fa-solid fa-phone-volume"></i> Call Us
+        </a>
+        <a href="https://wa.me/917359789477" class="sticky-btn whatsapp-sticky" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> Chat
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Minor tweak: Ensure calculation runs immediately on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            if(typeof calculateValues === 'function') {
+                calculateValues();
+            }
+        });
+    </script>
+</body>
+</html>
